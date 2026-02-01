@@ -60,7 +60,9 @@ export default {
         },
       });
     } catch (error) {
-      return new Response(JSON.stringify({ error: error.message }), {
+      // Log error for debugging but don't expose details to client
+      console.error('OAuth error:', error);
+      return new Response(JSON.stringify({ error: 'Authentication failed' }), {
         status: 500,
         headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
       });
